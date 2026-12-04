@@ -96,6 +96,10 @@ h3 {
     text-transform: uppercase;
 }
 
+p {
+    margin-bottom: 1lh;
+}
+
 a {
     color: inherit;
     text-decoration: underline;
@@ -130,10 +134,6 @@ footer {
 
     color: var(--text-color-light);
     margin: 4lh auto 6lh;
-
-    p {
-        margin: 1lh 0;
-    }
 }
 
 @media (max-width: 48rem) {
