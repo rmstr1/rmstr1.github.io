@@ -13,7 +13,7 @@
             --panel-bg: #1c2f43;
             --text-color: #c6d4df;
             --accent: #66c0f4;
-            --accent-hover: rgb(172, 225, 255);
+            --accent-hover: rgb(203, 236, 255);
             --border: #bdbdbd;
         }
 
@@ -61,13 +61,16 @@
 
         .drop-zone {
             flex: 1;
-            border: 2px dashed var(--border);
+            border: 0.125rem dashed var(--accent);
             border-radius: 8px;
             padding: 40px 20px;
             text-align: center;
-            background: var(--panel-bg);
             cursor: pointer;
-            transition: border-color 0.2s, background-color 0.2s;
+            transition: all ease-out 0.15s;
+
+            &:hover {
+                border: 0.125rem dashed var(--accent-hover);
+            }
         }
 
         .drop-zone.dragover {
@@ -150,7 +153,7 @@
             width: 60px;
             background: #000;
             color: #fff;
-            border: 1px solid var(--border);
+            border: none;
             padding: 4px;
             border-radius: 3px;
         }
@@ -186,12 +189,12 @@
     <div class="upload-section">
         <div class="drop-zone" id="drop-bg" onclick="document.getElementById('file-bg').click()">
             <h3>Background Image</h3>
-            <p>Drag & Drop or Click to browse (Square or 16:9 recommended)</p>
+            <p>Drop a file here or click to browse (Square or 16:9 recommended)</p>
             <input type="file" id="file-bg" accept="image/png, image/jpeg, image/webp">
         </div>
         <div class="drop-zone" id="drop-logo" onclick="document.getElementById('file-logo').click()">
             <h3>Text Logo SVG</h3>
-            <p>Drag & Drop or Click to browse (.svg or .png with transparency)</p>
+            <p>Drop a file here or click to browse (.svg or .png with transparency)</p>
             <input type="file" id="file-logo" accept=".svg, image/png">
         </div>
     </div>
