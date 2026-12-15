@@ -60,7 +60,8 @@
         Interpolated Color:
         <label>sRGB:
             <input id="output-hex-srgb" type="text" value="#79dbcf" maxlentgh="7" size="9" spellcheck="false"
-                autocomplete="off">
+                autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
             <input id="output-vec-srgb" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
                 autocomplete="off">
         </label>
@@ -69,7 +70,8 @@
             <input id="output-hex-linear" type="text" value="#79dbcf" maxlentgh="7" size="9" spellcheck="false"
                 autocomplete="off">
             <input id="output-vec-linear" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
-                autocomplete="off">
+                autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
         </label>
     </div>
 </body>
