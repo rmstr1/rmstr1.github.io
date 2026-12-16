@@ -15,50 +15,54 @@
         <h1>Color Interpolator</h1>
         Color A<br>
         <label>
-            sRGB:
+            sRGB:<span class="spacer"></span>
             <div class="group">
                 <input id="a_color" type="color" value="#5BCEFA" autocomplete="off">
                 <input id="a_text" type="text" value="#5BCEFA" maxlentgh="7" size="7" spellcheck="false"
-                    autocomplete="off">
+                    autocomplete="off"><button
+                    onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                    class="icon-button">📋</button>
             </div>
         </label>
         <label>
-            linear:
+            linear:<span class="spacer"></span>
             <input id="a-vec-linear" type="text" value="1.0000, 1.0000, 1.0000" size="22" spellcheck="false"
-                autocomplete="off">
+                autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
         </label>
         <hr>
         Color B<br>
         <label>
-            sRGB:
-
+            sRGB:<span class="spacer"></span>
             <div class="group">
                 <input id="b_color" type="color" value="#F5A9B8" autocomplete="off">
                 <input id="b_text" type="text" value="#F5A9B8" maxlentgh="7" size="7" spellcheck="false"
-                    autocomplete="off">
+                    autocomplete="off"><button
+                    onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                    class="icon-button">📋</button>
             </div>
         </label>
         <label>
-            linear:
+            linear:<span class="spacer"></span>
             <input id="b-vec-linear" type="text" value="1.0000, 1.0000, 1.0000" size="22" spellcheck="false"
-                autocomplete="off">
+                autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
         </label>
         <hr>
-        <label>Interpolation Colorspace:
+        <label>Interpolation Colorspace:<span class="spacer"></span>
             <select id="interpolation" autocomplete="off">
                 <option value="oklab">okLab</option>
                 <option value="linear">linear sRGB</option>
                 <option value="srgb">sRGB</option>
             </select>
         </label>
-        <br>
-        <label>t:
+        <label>t:<span class="spacer"></span>
             <input id="t_slider" type="range" min="-1.0" max="2.0" value="0.5" step=0.01 autocomplete="off">
             <input id="t_number" type="number" min="-1.0" max="2.0" value="0.5" size="5" step=0.01 autocomplete="off">
         </label>
         <hr>
         Interpolated Color:
-        <label>sRGB:
+        <label>sRGB:<span class="spacer"></span>
             <input id="output-hex-srgb" type="text" value="#79dbcf" maxlentgh="7" size="7" spellcheck="false"
                 autocomplete="off">
             <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
@@ -68,8 +72,7 @@
             <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
         </label>
-        <hr>
-        <label>linear:
+        <label>linear:<span class="spacer"></span>
             <input id="output-hex-linear" type="text" value="#79dbcf" maxlentgh="7" size="7" spellcheck="false"
                 autocomplete="off">
             <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
