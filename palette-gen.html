@@ -13,27 +13,33 @@
 <body>
     <div class="container">
         <h1>Gradient Palette Generator</h1>
-        <span>
-            Colors (sRGB):
+        <div class="row">
+            Color 1 (sRGB):<span class="spacer"></span>
             <div class="group">
                 <input id="a_color" type="color" value="#f361e4" autocomplete="off">
                 <input id="a_text" type="text" value="#f361e4" maxlentgh="7" size="8" spellcheck="false"
-                    autocomplete="off">
+                    autocomplete="off"><button onclick="copyToClipboard(this.previousElementSibling.value)"
+                    class="icon-button">📋</button>
             </div>
+        </div>
+        <div class="row">
+            Color 2 (sRGB):<span class="spacer"></span>
             <div class="group">
                 <input id="b_color" type="color" value="#bee0db" autocomplete="off">
                 <input id="b_text" type="text" value="#bee0db" maxlentgh="7" size="8" spellcheck="false"
-                    autocomplete="off">
+                    autocomplete="off"><button onclick="copyToClipboard(this.previousElementSibling.value)"
+                    class="icon-button">📋</button>
             </div>
-        </span>
-        <label>Interpolation Colorspace:
+        </div>
+
+        <label>Interpolation Colorspace:<span class="spacer"></span>
             <select id="colorspace" autocomplete="off">
                 <option value="oklab">okLab</option>
                 <option value="linear">linear sRGB</option>
                 <option value="srgb">sRGB</option>
             </select>
         </label>
-        <label>Interpolation Curvature:
+        <label>Interpolation Curvature:<span class="spacer"></span>
             <div class="group">
                 <input id="t_slider" type="range" min="-2.0" max="2.0" value="0.0" step=0.05 autocomplete="off">
                 <input id="t_number" type="number" min="-2.0" max="2.0" value="0.0" size="5" step=0.05
@@ -41,18 +47,17 @@
                 <button id="t_reset" class="icon-button">⟲</button>
             </div>
         </label>
-        <label>Palette Size:
+        <label>Palette Size:<span class="spacer"></span>
             <input id="n_bands" type="number" min="2" max="256" value="5" size="3" autocomplete="off">
         </label>
         <hr>
         Palette<br>
-        <div class="palette-group">sRGB<span class="spacer"></span>Linear</div>
+        <div class="row">sRGB<span class="spacer"></span>Linear</div>
         <div class="container-lr">
             <textarea id="output-sRGB" rows="5" readonly="true" resize="none" autocomplete="off"></textarea>
             <textarea id="output-linear" rows="5" readonly="true" resize="none" autocomplete="off"></textarea>
         </div>
         <hr>
-        <div class="palette-group">sRGB<span class="spacer"></span>Linear</div>
         <div id="output">
         </div>
     </div>
@@ -187,8 +192,8 @@
         const sagitta = Number(t_slider.value);
 
         output.replaceChildren();
-        output_srgb.replaceChildren();
-        output_linear.replaceChildren();
+        output_srgb.value = "";
+        output_linear.value = ""
         for (let i = 0; i < palette_count; i++) {
             const t = i / (palette_count - 1.0);
 
