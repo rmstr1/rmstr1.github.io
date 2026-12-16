@@ -45,7 +45,14 @@
             <input id="n_bands" type="number" min="2" max="256" value="5" size="3" autocomplete="off">
         </label>
         <hr>
-        Palette (sRGB):
+        Palette<br>
+        <div class="palette-group">sRGB<span class="spacer"></span>Linear</div>
+        <div class="container-lr">
+            <textarea id="output-sRGB" rows="5" readonly="true" resize="none" autocomplete="off"></textarea>
+            <textarea id="output-linear" rows="5" readonly="true" resize="none" autocomplete="off"></textarea>
+        </div>
+        <hr>
+        <div class="palette-group">sRGB<span class="spacer"></span>Linear</div>
         <div id="output">
         </div>
     </div>
@@ -156,15 +163,20 @@
         return "#" + (1 << 24 | r_u << 16 | g_u << 8 | b_u).toString(16).slice(1);
     }
 
+    const writeFloat = (rgb) => {
+        const [r, g, b] = rgb;
+        return `${r.toFixed(4)}, ${g.toFixed(4)}, ${b.toFixed(4)}`;
+    }
+
     const updateOutput = () => {
-        const [to_ispace, from_ispace] = {
+        const [srgb_to_ispace, srgb_from_ispace] = {
             "linear": [srgbToLinear, linearToSrgb],
             "srgb": [(x) => x, (x) => x],
             "oklab": [srgbToOklab, oklabToSrgb],
         }[colorspace.value];
 
-        const a_ispace = to_ispace(parseHex(a_text.value));
-        const b_ispace = to_ispace(parseHex(b_text.value));
+        const a_ispace = srgb_to_ispace(parseHex(a_text.value));
+        const b_ispace = srgb_to_ispace(parseHex(b_text.value));
         const center_ispace = lerp(a_ispace, b_ispace, 0.5);
         const c_b = [b_ispace[1] - center_ispace[1], b_ispace[2] - center_ispace[2]]
         const normal = [-c_b[1], c_b[0]]
@@ -175,6 +187,8 @@
         const sagitta = Number(t_slider.value);
 
         output.replaceChildren();
+        output_srgb.replaceChildren();
+        output_linear.replaceChildren();
         for (let i = 0; i < palette_count; i++) {
             const t = i / (palette_count - 1.0);
 
@@ -184,16 +198,24 @@
             value_ispace[1] = center_ispace[1] + x * c_b[0] + y * normal[0];
             value_ispace[2] = center_ispace[2] + x * c_b[1] + y * normal[1];
 
-            const hex_rgb = writeHex(from_ispace(value_ispace))
+            let srgb = srgb_from_ispace(value_ispace);
+            hex_srgb = writeHex(srgb)
+            const float_rgb = writeFloat(srgbToLinear(srgb))
 
             output.insertAdjacentHTML("beforeend",
                 `
                 <div class="palette-group">
-                    <div class="color-preview" style="background: ${hex_rgb}"></div>
-                    <input type="text" value="${hex_rgb}" maxlentgh="7" size="8" spellcheck="false" autocomplete="off">
-                    <button onclick="copyToClipboard('${hex_rgb}')" class="icon-button">📋</button>
+                    <div class="color-preview" style="background: ${hex_srgb}"></div>
+                    <input type="text" value="${hex_srgb}" maxlentgh="7" size="8" spellcheck="false" autocomplete="off">
+                    <button onclick="copyToClipboard(this.previousElementSibling.value)" class="icon-button">📋</button>
+                    <span class="spacer"></span>
+                    <input type="text" value="${float_rgb}" maxlentgh="21" size="22" spellcheck="false" autocomplete="off">
+                    <button onclick="copyToClipboard(this.previousElementSibling.value)" class="icon-button">📋</button>
                 </div>
                 `)
+
+            output_srgb.value += (output_srgb.value ? "\n" : "") + hex_srgb;
+            output_linear.value += (output_linear.value ? ",\n" : "") + "[" + float_rgb + "]";
         }
 
         const params = new URLSearchParams();
@@ -211,6 +233,8 @@
     const b_text = document.querySelector('#b_text');
     const b_color = document.querySelector('#b_color');
     const output = document.querySelector('#output');
+    const output_srgb = document.querySelector('#output-sRGB');
+    const output_linear = document.querySelector('#output-linear');
     const n_bands = document.querySelector('#n_bands');
     const colorspace = document.querySelector('#colorspace');
     const t_slider = document.querySelector('#t_slider');

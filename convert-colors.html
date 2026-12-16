@@ -13,28 +13,28 @@
 <body>
     <div class="container">
         <h1>Color Converter</h1>
-        <input id="color-selector" type="color" value="#79dbcf" autocomplete="off">
+        <label>Color:<span class="spacer"></span><input id="color-selector" type="color" value="#79dbcf"
+                autocomplete="off"></label>
         <hr>
-        <label>sRGB:
-            <input id="input-hex-srgb" type="text" value="#79dbcf" maxlentgh="7" size="9" spellcheck="false"
+        <label>
+            sRGB:<span class="spacer"></span>
+            <input id="input-hex-srgb" type="text" value="#79dbcf" maxlentgh="7" size="7" spellcheck="false"
                 autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
-            <input id="input-vec-srgb" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
+            <input id="input-vec-srgb" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="22" spellcheck="false"
                 autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
-            <hr>
         </label>
-        <label>linear:
-            <input id="input-hex-linear" type="text" value="#79dbcf" maxlentgh="7" size="9" spellcheck="false"
+        <label>linear:<span class="spacer"></span>
+            <input id="input-hex-linear" type="text" value="#79dbcf" maxlentgh="7" size="7" spellcheck="false"
                 autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
-            <input id="input-vec-linear" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
+            <input id="input-vec-linear" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="22" spellcheck="false"
                 autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
-            <hr>
         </label>
-        <label>CMYK:
-            <input id="input-cmyk" type="text" value="[1.0, 1.0, 1.0, 0]" size="24" spellcheck="false"
+        <label>CMYK:<span class="spacer"></span>
+            <input id="input-cmyk" type="text" value="[1.00, 1.00, 1.00, 0.00]" size="24" spellcheck="false"
                 autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
         </label>

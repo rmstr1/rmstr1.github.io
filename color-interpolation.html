@@ -18,13 +18,13 @@
             sRGB:
             <div class="group">
                 <input id="a_color" type="color" value="#5BCEFA" autocomplete="off">
-                <input id="a_text" type="text" value="#5BCEFA" maxlentgh="7" size="8" spellcheck="false"
+                <input id="a_text" type="text" value="#5BCEFA" maxlentgh="7" size="7" spellcheck="false"
                     autocomplete="off">
             </div>
         </label>
         <label>
             linear:
-            <input id="a-vec-linear" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
+            <input id="a-vec-linear" type="text" value="1.0000, 1.0000, 1.0000" size="22" spellcheck="false"
                 autocomplete="off">
         </label>
         <hr>
@@ -34,13 +34,13 @@
 
             <div class="group">
                 <input id="b_color" type="color" value="#F5A9B8" autocomplete="off">
-                <input id="b_text" type="text" value="#F5A9B8" maxlentgh="7" size="8" spellcheck="false"
+                <input id="b_text" type="text" value="#F5A9B8" maxlentgh="7" size="7" spellcheck="false"
                     autocomplete="off">
             </div>
         </label>
         <label>
             linear:
-            <input id="b-vec-linear" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
+            <input id="b-vec-linear" type="text" value="1.0000, 1.0000, 1.0000" size="22" spellcheck="false"
                 autocomplete="off">
         </label>
         <hr>
@@ -59,18 +59,24 @@
         <hr>
         Interpolated Color:
         <label>sRGB:
-            <input id="output-hex-srgb" type="text" value="#79dbcf" maxlentgh="7" size="9" spellcheck="false"
-                autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
-                class="icon-button">📋</button>
-            <input id="output-vec-srgb" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
+            <input id="output-hex-srgb" type="text" value="#79dbcf" maxlentgh="7" size="7" spellcheck="false"
                 autocomplete="off">
+            <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
+            <input id="output-vec-srgb" type="text" value="1.0000, 1.0000, 1.0000" size="22" spellcheck="false"
+                autocomplete="off">
+            <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
         </label>
         <hr>
         <label>linear:
-            <input id="output-hex-linear" type="text" value="#79dbcf" maxlentgh="7" size="9" spellcheck="false"
+            <input id="output-hex-linear" type="text" value="#79dbcf" maxlentgh="7" size="7" spellcheck="false"
                 autocomplete="off">
-            <input id="output-vec-linear" type="text" value="vec3(1.0000, 1.0000, 1.0000)" size="30" spellcheck="false"
-                autocomplete="off"><button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+            <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
+                class="icon-button">📋</button>
+            <input id="output-vec-linear" type="text" value="1.0000, 1.0000, 1.0000" size="22" spellcheck="false"
+                autocomplete="off">
+            <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value);"
                 class="icon-button">📋</button>
         </label>
     </div>
@@ -162,14 +168,14 @@
     }
 
     const parseVec = (vec_string) => {
-        vec_string = vec_string.replace('vec3(', '[');
-        vec_string = vec_string.replace(')', ']');
+        vec_string = vec_string.replace('', '[');
+        vec_string = vec_string.replace('', ']');
         return JSON.parse(vec_string) ?? [0, 0, 0];
     }
 
     const writeVec = (rgb) => {
         const [r, g, b] = rgb;
-        return `vec3(${r.toFixed(4)}, ${g.toFixed(4)}, ${b.toFixed(4)})`;
+        return `${r.toFixed(4)}, ${g.toFixed(4)}, ${b.toFixed(4)}`;
     }
 
     const updateOutput = () => {
