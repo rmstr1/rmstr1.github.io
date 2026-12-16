@@ -9,8 +9,9 @@
     --accent-color: #ec0047;
     --bg-color: #222222;
     --input-bg-color: #1a1a1a;
-    --text-color: #ffffff;
-    --text-color-light: #ffffff44;
+    --text-color: #fafafa;
+    --text-color-input: #bcbcbc;
+    --hr-color: #fafafa44;
 }
 
 body {
@@ -20,8 +21,7 @@ body {
     background-color: #383838;
     color: var(--text-color);
 
-    font: 500 1rem/1.75 'IBM Plex Mono', sans-serif;
-    letter-spacing: -0.025em;
+    font: 600 0.875rem/1.75 'Mozilla Text', sans-serif;
     width: 100%;
 
     display: flex;
@@ -32,7 +32,7 @@ body {
 h1 {
     margin: 0 auto 1rem;
     padding: 0 0 0.5rem;
-    font: 400 2rem/1.4 'Mozilla Headline', sans-serif;
+    font: 600 2rem/1.4 'Mozilla Text', sans-serif;
     letter-spacing: 0;
     border-bottom: solid 0.125rem var(--text-color);
 }
@@ -45,8 +45,8 @@ hr {
     padding: 0;
     width: 100%;
     height: 1px;
-    color: var(--text-color-light);
-    background-color: var(--text-color-light);
+    color: var(--hr-color);
+    background-color: var(--hr-color);
 }
 
 label,
@@ -94,7 +94,7 @@ select {
     border: none;
     border-radius: 0.5rem;
     background-color: var(--input-bg-color);
-    color: var(--text-color);
+    color: var(--text-color-input);
     box-shadow: inset 0.1875rem 0.1875rem rgba(0, 0, 0, 0.231);
 }
 
