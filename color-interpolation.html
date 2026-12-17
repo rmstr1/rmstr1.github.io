@@ -171,8 +171,7 @@
     }
 
     const parseVec = (vec_string) => {
-        vec_string = vec_string.replace('', '[');
-        vec_string = vec_string.replace('', ']');
+        vec_string = '[' + vec_string + ']';
         return JSON.parse(vec_string) ?? [0, 0, 0];
     }
 
